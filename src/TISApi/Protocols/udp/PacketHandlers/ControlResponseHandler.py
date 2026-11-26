@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from typing import Callable
+from collections.abc import Callable
 
 # Import the shared dictionary that holds acknowledgement events.
 from TISApi.shared import ack_events
@@ -27,6 +27,9 @@ async def handle_control_response(fire_event_callback: Callable, info: dict):
     # Prepare the payload for the event.
     event_data = {
         "device_id": info["device_id"],
+        # The gateway that sent this response, so consumers can tell apart
+        # devices that share the same bus address on different gateways.
+        "gateway": info["gateway"],
         "channel_number": channel_number,
         "feedback_type": "control_response",
         "additional_bytes": info["additional_bytes"],

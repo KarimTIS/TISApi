@@ -1,5 +1,5 @@
 import logging
-from typing import Callable
+from collections.abc import Callable
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,6 +22,9 @@ async def handle_update_response(fire_event_callback: Callable, info: dict):
     # Prepare the payload for the Home Assistant event.
     event_data = {
         "device_id": info["device_id"],
+        # The gateway that sent this response, so consumers can tell apart
+        # devices that share the same bus address on different gateways.
+        "gateway": info["gateway"],
         "feedback_type": "update_response",
         "additional_bytes": info["additional_bytes"],
         "channel_number": channels_number,

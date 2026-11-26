@@ -35,6 +35,10 @@ class PacketExtractor:
             # The numbers used in the slicing (e.g., 0:4, 17:19) are the byte offsets
             # for each field in the TIS protocol.
             info["source_ip"] = packet[0:4]
+            # The gateway string (e.g., "192.168.1.10") uses the same format that
+            # TISApi.scan_devices stores for each device, so consumers can match
+            # events against the gateway a device was discovered on.
+            info["gateway"] = ".".join(map(str, info["source_ip"]))
             info["device_id"] = packet[17:19]
             info["device_type"] = packet[19:21]
             info["operation_code"] = packet[21:23]
